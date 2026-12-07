@@ -397,6 +397,57 @@
         .academic-item p { font-size: 1rem; color: #CCCCCC; margin: 8px 0; }
         .academic-date { color: #3498DB; font-size: 0.95rem; margin-top: 12px; font-weight: 600; }
 
+        /* ========== CERTIFICADOS ========== */
+        .certificates-section {
+            background: #000000;
+            border-top: 2px solid #333333;
+            border-bottom: 2px solid #333333;
+            padding: 60px 20px;
+        }
+        .certificates-container { max-width: 1200px; margin: 0 auto; }
+        .certificates-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .certificate-card {
+            background: #111111;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+        .certificate-card:hover { transform: translateY(-10px); background: #1a1a1a; }
+        .certificate-image-wrapper {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            background: #0a0a0a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .certificate-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .certificate-card:hover .certificate-image { transform: scale(1.05); }
+        .certificate-content { padding: 20px; }
+        .certificate-content h3 { font-size: 1.4rem; margin: 0 0 15px 0; }
+
         /* ========== FOOTER ========== */
         footer {
             background: #000000;
@@ -512,6 +563,7 @@
         @media (max-width: 992px) {
             .skills-grid-improved { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
             .projects-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+            .certificates-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
         }
         @media (max-width: 768px) {
             .language-switch { top: 75px; left: 15px; padding: 4px 8px; gap: 4px; }
@@ -525,14 +577,14 @@
             .hero-quote { font-size: 1.1rem; margin-bottom: 20px; }
             .btn-cv { padding: 8px 20px; font-size: 0.9rem; }
             .linkedin-logo i { font-size: 2rem; }
-            .section-title-centered, .skills-title, .projects-title, .academic-title, .contact-title { font-size: 1.6rem; }
+            .section-title-centered, .skills-title, .projects-title, .academic-title, .contact-title, .certificates-title { font-size: 1.6rem; }
             .section-text { font-size: 1rem; }
-            .about-section, .interests-section, .skills-section, .projects-section, .academic-section, .contact-section { padding: 40px 15px; }
+            .about-section, .interests-section, .skills-section, .projects-section, .academic-section, .contact-section, .certificates-section { padding: 40px 15px; }
             .skill-header i { font-size: 2rem; width: 40px; }
             .skill-info h3 { font-size: 1.1rem; }
             .percentage { font-size: 1rem; }
-            .project-image-wrapper { height: 180px; }
-            .project-content h3 { font-size: 1.2rem; }
+            .project-image-wrapper, .certificate-image-wrapper { height: 180px; }
+            .project-content h3, .certificate-content h3 { font-size: 1.2rem; }
             .tech-badge { font-size: 0.8rem; }
             .btn-ver-proyecto, .btn-visitar-directo { padding: 6px 14px; font-size: 0.75rem; }
             .academic-item h3 { font-size: 1.3rem; }
@@ -554,11 +606,11 @@
             .hero-quote { font-size: 0.95rem; }
             .profile-image { width: 100px; height: 100px; }
             .btn-cv { padding: 6px 16px; font-size: 0.8rem; }
-            .section-title-centered, .skills-title, .projects-title, .academic-title, .contact-title { font-size: 1.4rem; }
+            .section-title-centered, .skills-title, .projects-title, .academic-title, .contact-title, .certificates-title { font-size: 1.4rem; }
             .skills-grid-improved { gap: 15px; }
             .skill-card-improved { padding: 12px 15px; }
-            .project-image-wrapper { height: 150px; }
-            .project-content { padding: 15px; }
+            .project-image-wrapper, .certificate-image-wrapper { height: 150px; }
+            .project-content, .certificate-content { padding: 15px; }
             .academic-item { padding: 18px; }
             .social-icons { gap: 25px; }
             .copyright { font-size: 0.7rem; }
@@ -568,6 +620,7 @@
             .btn-enviar { padding: 10px 25px; font-size: 0.9rem; }
             .form-group input, .form-group textarea { padding: 10px 14px; font-size: 0.9rem; }
             .contact-message { font-size: 0.9rem; padding: 12px 16px; }
+            .certificates-grid { gap: 20px; }
         }
     </style>
 </head>
@@ -596,6 +649,7 @@
                     <li class="nav-item"><a class="nav-link" href="#intereses">INTERESES</a></li>
                     <li class="nav-item"><a class="nav-link" href="#habilidades">HABILIDADES</a></li>
                     <li class="nav-item"><a class="nav-link" href="#proyectos">PROYECTOS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#certificados">CERTIFICADOS</a></li>
                 </ul>
             </div>
         </div>
@@ -655,6 +709,14 @@
         </div>
     </section>
 
+    <!-- CERTIFICADOS -->
+    <section id="certificados" class="certificates-section">
+        <div class="certificates-container">
+            <h2 class="certificates-title" id="certificatesTitle">CERTIFICADOS</h2>
+            <div class="certificates-grid" id="certificatesGrid"></div>
+        </div>
+    </section>
+
     <!-- CONTACTO -->
     <section id="contacto" class="contact-section">
         <div class="contact-container">
@@ -689,7 +751,7 @@
     <div id="projectModal" class="modal-overlay">
         <div class="modal-container">
             <div class="modal-header">
-                <h2 id="modalTitle">Sivar Tours</h2>
+                <h2 id="modalTitle">Certificado</h2>
                 <button class="modal-close" id="closeModal">&times;</button>
             </div>
             <div class="modal-body" id="modalBody"><p>Cargando...</p></div>
@@ -742,7 +804,13 @@
                 navAbout: "SOBRE MÍ",
                 navInterests: "INTERESES",
                 navSkills: "HABILIDADES",
-                navProjects: "PROYECTOS"
+                navProjects: "PROYECTOS",
+                navCertificates: "CERTIFICADOS",
+                certificatesTitle: "CERTIFICADOS",
+                cert1Title: "Certificado Rally",
+                cert1Desc: "",
+                cert3Title: "Diploma de Reconocimiento",
+                cert3Desc: ""
             },
             en: {
                 heroTitle: "Front-End Developer",
@@ -786,7 +854,13 @@
                 navAbout: "ABOUT ME",
                 navInterests: "INTERESTS",
                 navSkills: "SKILLS",
-                navProjects: "PROJECTS"
+                navProjects: "PROJECTS",
+                navCertificates: "CERTIFICATES",
+                certificatesTitle: "CERTIFICATES",
+                cert1Title: "Rally Certificate",
+                cert1Desc: "",
+                cert3Title: "Recognition Diploma",
+                cert3Desc: ""
             }
         };
 
@@ -805,6 +879,12 @@
             { id: "sivar", image: "imagenes/sivar2.jpg", type: "normal", link: "https://github.com/JosueInge/SivarTours.git", techs: ["fab fa-html5", "fab fa-css3-alt", "fab fa-php"], images: null },
             { id: "periodico", image: "imagenes/periodico.jpg", type: "carrusel", link: "https://github.com/JosueInge/Enginer-Team/tree/develop", techs: ["fab fa-html5", "fab fa-css3-alt", "fab fa-bootstrap", "fab fa-js", "fab fa-php"], images: ["imagenes/2.jpeg", "imagenes/3.jpeg", "imagenes/4.jpeg"] },
             { id: "isr", image: "imagenes/isr.jpg", type: "normal", link: "https://github.com/JonathanRoqu/ISR", techs: ["fab fa-html5", "fab fa-css3-alt", "fab fa-php"], images: null }
+        ];
+
+        // Solo quedan 2 certificados (se quitó Sivar Tours)
+        const certificatesData = [
+            { id: "cert1", image: "imagenes/rally.jpeg", titleKey: "cert1Title", descKey: "cert1Desc" },
+            { id: "cert3", image: "imagenes/dipoma.png", titleKey: "cert3Title", descKey: "cert3Desc" } // Ajusta el nombre del archivo si es necesario
         ];
 
         // ===== FUNCIONES =====
@@ -875,25 +955,66 @@
             }
         }
 
-        function abrirModal(projectId) {
-            const project = projectsData.find(p => p.id === projectId);
-            if (!project) return;
+        function cargarCertificados() {
+            const container = document.getElementById('certificatesGrid');
+            if (!container) return;
+            const currentLang = getLang();
+            container.innerHTML = '';
+            certificatesData.forEach(cert => {
+                const title = translations[currentLang][cert.titleKey] || cert.id;
+                const seeDetails = translations[currentLang].seeDetails || 'Ver Detalles';
+                container.innerHTML += `
+                    <div class="certificate-card">
+                        <div class="certificate-image-wrapper">
+                            <img src="${cert.image}" alt="${title}" class="certificate-image"
+                                 onerror="this.src='https://via.placeholder.com/500x260?text=Certificado'">
+                        </div>
+                        <div class="certificate-content">
+                            <h3>${title}</h3>
+                            <div class="button-group-card">
+                                <button class="btn-ver-proyecto" data-certificate="${cert.id}">${seeDetails}</button>
+                            </div>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function abrirModal(id) {
+            const project = projectsData.find(p => p.id === id);
+            const certificate = certificatesData.find(c => c.id === id);
+            const item = project || certificate;
+            if (!item) return;
+
             const modal = document.getElementById('projectModal');
             const currentLang = getLang();
-            const titleKey = projectId === 'sivar' ? 'sivarTitle' : projectId === 'periodico' ? 'periodicoTitle' : 'isrTitle';
-            const descKey = projectId === 'sivar' ? 'sivarDesc' : projectId === 'periodico' ? 'periodicoDesc' : 'isrDesc';
-            document.getElementById('modalTitle').textContent = translations[currentLang][titleKey] || projectId;
-            if (project.type === 'carrusel' && project.images) {
-                let carruselHTML = `<div id="carruselProyecto" class="carousel slide modal-carousel" data-bs-ride="carousel" data-bs-interval="2000"><div class="carousel-indicators">`;
-                project.images.forEach((img, idx) => carruselHTML += `<button type="button" data-bs-target="#carruselProyecto" data-bs-slide-to="${idx}" ${idx === 0 ? 'class="active"' : ''}></button>`);
-                carruselHTML += `</div><div class="carousel-inner">`;
-                project.images.forEach((img, idx) => carruselHTML += `<div class="carousel-item ${idx === 0 ? 'active' : ''}"><img src="${img}" class="d-block w-100"></div>`);
-                carruselHTML += `</div><button class="carousel-control-prev" type="button" data-bs-target="#carruselProyecto" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button><button class="carousel-control-next" type="button" data-bs-target="#carruselProyecto" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button></div><p>${translations[currentLang][descKey]}</p>`;
-                document.getElementById('modalBody').innerHTML = carruselHTML;
-                setTimeout(() => { const c = document.getElementById('carruselProyecto'); if(c) new bootstrap.Carousel(c, { interval: 2000 }); }, 100);
-            } else {
-                document.getElementById('modalBody').innerHTML = `<img src="${project.image}" class="modal-imagen" onerror="this.style.display='none'"><p>${translations[currentLang][descKey]}</p>`;
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+
+            if (project) {
+                const titleKey = id === 'sivar' ? 'sivarTitle' : id === 'periodico' ? 'periodicoTitle' : 'isrTitle';
+                const descKey = id === 'sivar' ? 'sivarDesc' : id === 'periodico' ? 'periodicoDesc' : 'isrDesc';
+                modalTitle.textContent = translations[currentLang][titleKey] || id;
+                if (project.type === 'carrusel' && project.images) {
+                    let carruselHTML = `<div id="carruselProyecto" class="carousel slide modal-carousel" data-bs-ride="carousel" data-bs-interval="2000"><div class="carousel-indicators">`;
+                    project.images.forEach((img, idx) => carruselHTML += `<button type="button" data-bs-target="#carruselProyecto" data-bs-slide-to="${idx}" ${idx === 0 ? 'class="active"' : ''}></button>`);
+                    carruselHTML += `</div><div class="carousel-inner">`;
+                    project.images.forEach((img, idx) => carruselHTML += `<div class="carousel-item ${idx === 0 ? 'active' : ''}"><img src="${img}" class="d-block w-100"></div>`);
+                    carruselHTML += `</div><button class="carousel-control-prev" type="button" data-bs-target="#carruselProyecto" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button><button class="carousel-control-next" type="button" data-bs-target="#carruselProyecto" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button></div><p>${translations[currentLang][descKey]}</p>`;
+                    modalBody.innerHTML = carruselHTML;
+                    setTimeout(() => { const c = document.getElementById('carruselProyecto'); if(c) new bootstrap.Carousel(c, { interval: 2000 }); }, 100);
+                } else {
+                    modalBody.innerHTML = `<img src="${project.image}" class="modal-imagen" onerror="this.style.display='none'"><p>${translations[currentLang][descKey]}</p>`;
+                }
+            } else if (certificate) {
+                const title = translations[currentLang][certificate.titleKey] || certificate.id;
+                modalTitle.textContent = title;
+                // Se quitó el texto de descripción, solo queda la imagen en grande
+                modalBody.innerHTML = `
+                    <img src="${certificate.image}" class="modal-imagen"
+                         style="max-height: 65vh; object-fit: contain; background:#000; margin-bottom: 0;"
+                         onerror="this.src='https://via.placeholder.com/700x400?text=Certificado'">`;
             }
+
             modal.classList.add('active');
             document.body.style.overflow = 'hidden';
         }
@@ -920,7 +1041,7 @@
         }
 
         function ajustarImagenes() {
-            document.querySelectorAll('.project-image').forEach(img => {
+            document.querySelectorAll('.project-image, .certificate-image').forEach(img => {
                 if (img.complete) {
                     const wrapper = img.parentElement;
                     if (img.naturalHeight <= wrapper.clientHeight && img.naturalWidth <= wrapper.clientWidth) {
@@ -946,7 +1067,7 @@
         }
 
         function updateActiveLink() {
-            const sections = ['inicio', 'sobre-mi', 'intereses', 'habilidades', 'proyectos'];
+            const sections = ['inicio', 'sobre-mi', 'intereses', 'habilidades', 'proyectos', 'certificados'];
             let current = '';
             for (let s of sections) {
                 const el = document.getElementById(s);
@@ -966,7 +1087,6 @@
                 btn.classList.toggle('active', btn.getAttribute('data-lang') === language);
             });
 
-            // Traducir elementos de la página
             document.getElementById('heroTitle').textContent = translations[language].heroTitle;
             document.getElementById('heroQuote').textContent = translations[language].heroQuote;
             document.getElementById('btnCv').innerHTML = `<i class="fas fa-download"></i> ${translations[language].btnCv}`;
@@ -977,19 +1097,19 @@
             document.getElementById('skillsTitle').textContent = translations[language].skillsTitle;
             document.getElementById('projectsTitle').textContent = translations[language].projectsTitle;
             document.getElementById('academicTitle').textContent = translations[language].academicTitle;
+            document.getElementById('certificatesTitle').textContent = translations[language].certificatesTitle;
             document.getElementById('footerCopyright').textContent = translations[language].footerCopyright;
             document.getElementById('contactTitle').textContent = translations[language].contactTitle;
 
-            // Navegación
             document.querySelectorAll('.nav-link').forEach((link, index) => {
-                const keys = ['navHome', 'navAbout', 'navInterests', 'navSkills', 'navProjects'];
+                const keys = ['navHome', 'navAbout', 'navInterests', 'navSkills', 'navProjects', 'navCertificates'];
                 if (index < keys.length) link.textContent = translations[language][keys[index]];
             });
 
-            // Recargar secciones dinámicas
             cargarHabilidades();
             cargarProyectos();
             cargarAcademicos();
+            cargarCertificados();
             setTimeout(animarBarrasProgreso, 500);
             setTimeout(ajustarImagenes, 100);
         }
@@ -1055,9 +1175,16 @@
             updateActiveLink();
         });
 
+        // Click en "Ver Detalles" de Proyectos
         document.getElementById('projectsGrid')?.addEventListener('click', function(e) {
             const btn = e.target.closest('.btn-ver-proyecto');
             if (btn) abrirModal(btn.getAttribute('data-project'));
+        });
+
+        // Click en "Ver Detalles" de Certificados
+        document.getElementById('certificatesGrid')?.addEventListener('click', function(e) {
+            const btn = e.target.closest('.btn-ver-proyecto');
+            if (btn) abrirModal(btn.getAttribute('data-certificate'));
         });
 
         // ===== INICIALIZAR =====
